@@ -139,7 +139,7 @@ function load() {
     var saved = store('hw_me');
     if (saved && byNo(saved)) enter(byNo(saved)); else show('gate');
     renderLog(); renderRank();
-  }).catch(function (e) { $('loading').textContent = '문을 열지 못했어요: ' + e.message; });
+  }).catch(function (e) { $('loading').textContent = '해월당 문을 열지 못했습니다. 잠시 후 새로고침해 주십시오.'; });
 }
 function show(id) { ['gate', 'confirm', 'inside'].forEach(function (x) { $(x).hidden = x !== id; }); }
 function enter(m) {
@@ -181,7 +181,7 @@ function doDraw(recvNo) {
     S.log.unshift({ t: r.time.replace(/\./g, '-'), who: r.receiver, by: r.roller, detail: r.card.name + ' 카드', p: r.delta });
     if (ME && ME.no == recvNo) $('mybal').textContent = '보유 포인트 ' + num(r.balance) + 'P';
     renderLog(); renderRank(); makeSlip(r);
-  }).catch(function (e) { busy(false); $('msg').textContent = '문제가 생겼어요: ' + e.message; });
+  }).catch(function (e) { busy(false); $('msg').textContent = '연결이 불안정합니다. 잠시 후 다시 시도해 주십시오. 포인트가 기록됐는지는 아래 기록에서 확인할 수 있어요.'; });
 }
 
 function renderLog() {
